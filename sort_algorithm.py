@@ -73,7 +73,7 @@ def main():
 
 if __name__ == '__main__':
   seed('Hello') # 'Hello' 를 seed 로 고정하여 randint 가 항상 같은 결과가 나오게 한다
-  vis = Visualizer('Shell Sort')
+  vis = Visualizer('Selection Sort')
 
   while True:
     count = randint(10, 30)
