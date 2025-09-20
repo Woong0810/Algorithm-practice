@@ -1,5 +1,6 @@
 # from data_unsorted import numbers
-from data_unsorted_a_lot import numbers
+from data_nearly_sorted_a_lot import nearly as numbers
+# from data_unsorted_a_lot import numbers
 from random import randint, seed, shuffle
 # from pyvisalgo import InsertionSortVisualizer as Visualizer
 # from pyvisalgo import Dummy as Visualizer
@@ -37,7 +38,7 @@ from time import time
 #     print('after : ', array)
 
 def main():
-    print('before:', array)
+    # print('before:', array)
     count = len(array)
 
     for i in range(1, count):
@@ -59,7 +60,7 @@ def main():
 
     # vis.draw()
 
-    print('after :', array)
+    # print('after :', array)
 
 if __name__ == '__main__':
     seed('Hello') # 'Hello' 를 seed 로 고정하여 randint 가 항상 같은 결과가 나오게 한다
@@ -71,7 +72,7 @@ if __name__ == '__main__':
         20000, 30000, 40000, 50000]
     for count in counts:
         array = numbers[:count]
-        shuffle(array)
+        # shuffle(array)
         startedOn = time()
         main()
         elapsed = time() - startedOn
