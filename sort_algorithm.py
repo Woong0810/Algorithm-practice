@@ -1,53 +1,43 @@
 from data_unsorted import numbers
 # from data_unsorted_a_lot import numbers
 from random import randint, seed, shuffle
+from pyvisalgo import InsertionSortVisualizer as Visualizer
 # from pyvisalgo import Dummy as Visualizer
-from pyvisalgo import SelectionSortVisualizer as Visualizer
-
 from time import time
+
+def main_level1():
+    print('before: ', array)
+    count = len(array)
+
+    for i in range(1, count):
+        vis.mark_end(i)
+        for j in range(i, 0, -1):
+            vis.compare(j-1, j)
+            if array[j-1] > array[j]:
+                vis.swap(array[j-1], array[j])
+                array[j-1], array[j] = array[j], array[j-1]
+
+    print('after : ', array)
 
 def main():
     print('before:', array)
     count = len(array)
 
-    for a in range(count - 1):
-        min_value = array[a]
-        min_at = a
-        vis.selection(a)
-        for b in range(a + 1, count):
-            vis.compare(min_at, b)
-            if min_value > array[b]:
-                min_value = array[b]
-                min_at = b
-                vis.selection(b)
-        vis.swap(a, min_at)
-        array[a], array[min_at] = array[min_at], array[a]
-        vis.mark_done(a)
-        print(f'{min_at=}. swap {a} <=> {min_at}')
+    for i in range(1, count):
+        vis.mark_end(i)
+        for j in range(i, 0, -1):
+            vis.compare(j-1, j)
+            if array[j-1] > array[j]:
+                vis.swap(array[j-1], array[j])
+                array[j-1], array[j] = array[j], array[j-1]
+            else:
+                break
+
     print('after :', array)
-    '''
-    성능측정:
-    count=100 elapsed=0.001
-    count=1000 elapsed=0.026
-    count=2000 elapsed=0.107
-    count=3000 elapsed=0.237
-    count=4000 elapsed=0.324
-    count=5000 elapsed=0.490
-    count=6000 elapsed=0.677
-    count=7000 elapsed=0.986
-    count=8000 elapsed=1.256
-    count=9000 elapsed=1.614
-    count=10000 elapsed=1.897
-    count=15000 elapsed=4.837
-    count=20000 elapsed=8.258
-    count=30000 elapsed=19.132
-    count=40000 elapsed=35.200
-    count=50000 elapsed=53.683
-    '''
 
 if __name__ == '__main__':
     seed('Hello') # 'Hello' 를 seed 로 고정하여 randint 가 항상 같은 결과가 나오게 한다
-    vis = Visualizer('Selection Sort')
+    vis = Visualizer('Insertion Sort')
 
     while True:
         count = randint(10, 30)
