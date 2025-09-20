@@ -5,6 +5,7 @@ from pyvisalgo import InsertionSortVisualizer as Visualizer
 # from pyvisalgo import Dummy as Visualizer
 from time import time
 
+
 def main_level1():
     print('before: ', array)
     count = len(array)
