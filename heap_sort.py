@@ -46,12 +46,13 @@ def main():
 if __name__ == '__main__':
     seed('Hello')
     vis = Visualizer('Heap Sort')
+
     while True:
-        array = numbers[:randint(10, 30)]
-        vis.setup(vis.get_main_module())
-        startedOn = time()
-        main()
-        elapsed = time() - startedOn
-        print(f'Elapsed time = {elapsed:.3f}s')
-        again = vis.end()
-        if not again: break
+            array = numbers[:randint(10, 30)]
+            vis.setup(vis.get_main_module())
+            startedOn = time()
+            main()
+            elapsed = time() - startedOn
+            print(f'Elapsed time = {elapsed:.3f}s')
+            again = vis.end()
+            if not again: break
