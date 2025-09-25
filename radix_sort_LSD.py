@@ -6,6 +6,7 @@ from time import time
 from random import randint, seed, shuffle
 from math import log10, ceil
 
+
 def main():
   global array  # result 를 다시 array 에 복사하므로 global 선언이 필요하다
   print('before:', array)
