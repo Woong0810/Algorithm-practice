@@ -59,14 +59,19 @@ if __name__ == '__main__':
     seed('HelloCountSort')
       # vis = Visualizer('Radix Sort: LSD')
     counts = [
-          100, 1000, 2000, 3000, 4000, 5000,
-          6000, 7000, 8000, 9000, 10000, 15000,
-          20000, 30000, 40000, 50000,
-          100000, 200000, 300000, 400000, 500000,
-      ]
+        # 100, 1000, 2000, 3000, 4000, 5000,
+        # 6000, 7000, 8000, 9000, 10000, 15000,
+        # 20000, 30000, 40000, 50000,
+        # 100000, 200000, 300000, 400000, 500000,
+        1000000, 2000000, 3000000, 4000000, 5000000,
+        10000000,
+    ]
     for count in counts:
-          array = numbers[:count]
-          shuffle(array)
+          startedOn = time()
+          array = list(map(lambda x: randint(1, count), range(count)))
+          elapsed = time() - startedOn
+          print(f'Creating List: {count=:<6d} {elapsed=:.3f}')
+          # shuffle(array)
           # print('before:', array)
           startedOn = time()
           main()
