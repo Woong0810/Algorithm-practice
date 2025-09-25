@@ -3,7 +3,7 @@ from data_unsorted_a_lot import numbers
 from pyvisalgo import CountSortVisualizer as Visualizer
 # from pyvisalgo import Dummy as Visualizer
 from time import time
-from random import randint, seed
+from random import randint, seed, shuffle
 
 def main():
     print('before:', array)
