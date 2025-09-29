@@ -2,6 +2,7 @@ from pyvisalgo import MergeSortVisualizer as Visualizer
 # from pyvisalgo import Dummy as Visualizer
 from time import time
 from random import randint, seed, shuffle
+# from data_unsorted_a_lot import numbers
 
 def main():
     print('before:', array)
@@ -9,8 +10,21 @@ def main():
     mergeSort(0, count-1)
     print('after :', array)
 
+def insertionSort(left, right):
+    for i in range(left + 1, right + 1):
+        v = array[i]
+        j = i - 1
+        while j >= left and array[j] > v:
+            array[j + 1] = array[j]
+            j -= 1
+        array[j + 1] = v
+
 def mergeSort(left, right):
     if right <= left: return
+
+    if right < left + 8:
+        insertionSort(left, right)
+        return
 
     mid = (left + right) // 2
     vis.push(left, mid, right)
@@ -46,15 +60,30 @@ def merge(left, right, end):
 
     vis.end_merge()
 
-    l = left
-    for n in merged:
-        array[l] = n
-        l += 1
-        # vis.erase_merged()
+    array[left:end+1] = merged
 
 if __name__ == '__main__':
     seed('Hello')
     vis = Visualizer('Merge Sort')
+    # counts = [
+    #     100, 1000, 2000, 3000, 4000, 5000,
+    #     6000, 7000, 8000, 9000, 10000, 15000,
+    #     20000, 30000, 40000, 50000,
+    #     100000, 200000, 300000, 400000, 500000,
+    #     1000000, #2000000, 3000000, 4000000, 5000000,
+    # ]
+    # for count in counts:
+    #     # array = numbers[:count]
+    #     # shuffle(array)
+    #     mmm = count * 10 + randint(1, 1000)
+    #     array = [randint(1, mmm) for _ in range(count)]
+    #     # print('before:', array)
+    #     startedOn = time()
+    #     main()
+    #     elapsed = time() - startedOn
+    #     # print('after: ', array)
+    #     print(f'{count=:<6d} {elapsed=:.3f}')
+    # exit()
     while True:
         count = randint(20, 40)
         array = [ randint(1, 99) for _ in range(count) ]
