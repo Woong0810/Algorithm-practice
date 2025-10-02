@@ -9,7 +9,7 @@ def main():
     # print('before:', array)
     count = len(array)
     quickSort(0, count - 1)
-    # insertionSort(0, count - 1)
+    insertionSort(0, count - 1)
     # print('after :', array)
 
 def quickSort(left, right):
@@ -27,7 +27,7 @@ def quickSort(left, right):
             # vis.swap(left, right)
             array[left], array[right] = array[right], array[left]
     if right < left + 4:
-        insertionSort(left, right)
+        # insertionSort(left, right)
         return
 
     vis.push(left, right)
