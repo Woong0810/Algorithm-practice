@@ -51,8 +51,12 @@ def insertionSort(left, right):
         array[j + 1] = v
 
 def partition(left, right):
-    pi = left
+    pi = randint(left, right)
     pivot = array[pi]
+
+    vis.compare(left, pi)
+    vis.swap(left, pi)
+    array[left], array[pi] = array[pi], array[left]
 
     p, q = left, right + 1
     while True: # p < q 인 동안 하게 된다. 하지만 중간에 break 하므로 while True 를 쓰자
