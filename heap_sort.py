@@ -42,7 +42,6 @@ def main():
     vis.set_tree_size(0)
     print('after :', array)
 
-
 if __name__ == '__main__':
     seed('Hello')
     vis = Visualizer('Heap Sort')

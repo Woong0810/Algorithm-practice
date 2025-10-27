@@ -15,7 +15,6 @@ def main():
 def selection(left, right, k): #right = inclusive
     print(f'{left=} {right=} {k=}')
     vis.push(left, right, k)
-    pi = qs.partition(left, right)
     pi = qs.partition(left, right) # pivot 의 위치를 구한다 (Pivot Index)
     vis.set_pivot(pi)
     small_group_size = pi - left   # pi 를 기준으로 왼쪽 그룹의 크기를 구해둔다
